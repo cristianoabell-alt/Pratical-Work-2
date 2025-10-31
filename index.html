@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bloom College - Student Registration Form</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+  body {
+    background: url('picture/pic1.jpg') no-repeat center center fixed;
+    background-size: cover;
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .form-container {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    width: 100%;
+    max-width: 700px;
+    color: #fff;
+    transition: 0.3s ease;
+  }
+  .form-container:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 30px rgba(0,0,0,0.15);
+  }
+  h2, h5 {
+    text-align: center;
+    color: #333;
+  }
+  h6 {
+    color: #333;
+  }
+  .form-label, .form-check-label {
+    font-weight: 500;
+    color: #444;
+  }
+  .form-control {
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    transition: 0.2s;
+  }
+  .form-control:focus {
+    border-color: #5563DE;
+    box-shadow: 0 0 8px rgba(85,99,222,0.3);
+  }
+  .btn-primary {
+    background-color: #5563DE;
+    border: none;
+    border-radius: 10px;
+    padding: 10px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: 0.3s;
+  }
+  .btn-primary:hover {
+    background-color: #4453c9;
+    transform: scale(1.02);
+  }
+  .modal-content {
+    border-radius: 20px;
+  }
+  .modal-header {
+    border-bottom: none;
+    justify-content: center;
+  }
+  #photoPreview {
+    display: block;
+    width: 150px;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    margin: 10px auto;
+    border: 2px solid #ccc;
+  }
+</style>
+</head>
+
+<body>
+  <div class="form-container">
+    <h2>BLOOM COLLEGE</h2>
+    <h5>Student Registration Form</h5>
+    <form id="registrationForm">
+	
+	 <!-- Student Photo Upload -->
+        <div class="mb-3 text-center">
+          <label for="studentPhoto" class="form-label">Student Photo</label>
+          <input class="form-control" type="file" id="studentPhoto" accept="image/*" onchange="previewPhoto(event)" required>
+          <img id="photoPreview" src="" alt="Photo Preview">
+        </div>
+		
+      <!-- Personal Information Section -->
+      <div class="form-section">
+        <h6>Personal Information</h6>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="studentName" class="form-label">Student's Name</label>
+            <input type="text" class="form-control" id="studentName" placeholder="Enter student's name" onChange="toUpperCaseText(this)" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="motherName" class="form-label">Mother's Name</label>
+            <input type="text" class="form-control" id="motherName" placeholder="Enter mother's name" onChange="toUpperCaseText(this)" required>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="fatherName" class="form-label">Father's Name</label>
+          <input type="text" class="form-control" id="fatherName" placeholder="Enter father's name" onChange="toUpperCaseText(this)" required>
+        </div>
+
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="email" class="form-label">Email</label>
+            <input type="email" class="form-control" id="email" placeholder="Enter email"
+                   onFocus="highlightField(this)" onBlur="removeHighlight(this)" required>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="date" class="form-label">Date of Birth</label>
+            <input type="date" class="form-control" id="date" required>
+          </div>
+        </div>
+
+        <div class="mb-3">
+          <label for="homeAddress" class="form-label">Home Address</label>
+             <textarea class="form-control" id="homeAddress" rows="2" placeholder="Enter your home address" onChange="toUpperCaseText(this)" required></textarea>
+        </div>
+        <div class="row">
+          <div class="col-md-4 mb-3">
+            <label for="city" class="form-label">City</label>
+          <input type="text" class="form-control" id="city" placeholder="Enter city" onChange="toUpperCaseText(this)" required>
+        </div>
+        <div class="col-md-4 mb-3">
+         <label for="state" class="form-label">State</label>
+           <input type="text" class="form-control" id="state" placeholder="Enter state" onChange="toUpperCaseText(this)" required>
+        </div>
+        <div class="col-md-4 mb-3">
+          <label for="postcode" class="form-label">Postcode</label>
+            <input type="text" class="form-control" id="postcode" placeholder="Enter postcode" maxlength="5" required>
+           </div>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Gender:</label><br>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" id="male" value="Male" required>
+            <label class="form-check-label" for="male">Male</label>
+          </div>
+          <div class="form-check form-check-inline">
+            <input class="form-check-input" type="radio" name="gender" id="female" value="Female">
+            <label class="form-check-label" for="female">Female</label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Academic Information Section -->
+      <div class="form-section mt-4">
+        <h6>Academic Information</h6>
+        <div class="row">
+          <div class="col-md-6 mb-3">
+            <label for="level" class="form-label">Level</label>
+            <select class="form-select" id="level" required>
+              <option value="">Select Level</option>
+              <option value="Diploma">Diploma</option>
+              <option value="Certificate">Certificate</option>
+              <option value="Degree">Degree</option>
+              <option value="Bachelor">Bachelor</option>
+            </select>
+          </div>
+          <div class="col-md-6 mb-3">
+            <label for="department" class="form-label">Faculty</label>
+            <select class="form-select" id="department" required>
+              <option value="">Select Department</option>
+              <option value="Psychology">Psychology</option>
+              <option value="Business">Business</option>
+              <option value="Accounting">Accounting</option>
+			  <option value="Agriculture">Agriculture</option>
+			  <option value="Law Science">Law Science</option>
+			  <option value="Engineering">Engineering</option>
+            </select>
+          </div>
+        </div>
+        <div class="mb-3">
+          <label for="studentID" class="form-label">Student ID</label>
+          <input type="text" class="form-control" id="studentID" placeholder="e.g. 12234" required>
+        </div>
+      </div>
+
+      <!-- Submit Buttons -->
+      <div class="text-center mt-4">
+        <button type="submit" class="btn btn-primary btn-lg me-3">Submit Registration</button>
+        <button type="reset" class="btn btn-secondary btn-lg" onclick="resetPreview()">Reset Form</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Success Modal -->
+  <div class="modal fade" id="successModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content text-center">
+        <div class="modal-header bg-success text-white">
+          <h5 class="modal-title">Success</h5>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="fs-5 mb-0">Your details have been saved!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- JavaScript Events -->
+  <script>
+    // Convert text to uppercase
+    function toUpperCaseText(input) {
+      input.value = input.value.toUpperCase();
+    }
+
+    // Highlight field on focus
+    function highlightField(field) {
+      field.style.backgroundColor = "#FFD54F";
+    }
+
+    // Remove highlight on blur
+    function removeHighlight(field) {
+      field.style.backgroundColor = "";
+    }
+
+    // Preview uploaded photo
+    function previewPhoto(event) {
+      const output = document.getElementById('photoPreview');
+      output.src = URL.createObjectURL(event.target.files[0]);
+      output.onload = () => URL.revokeObjectURL(output.src);
+    }
+
+    // Reset photo preview
+    function resetPreview() {
+      document.getElementById('photoPreview').src = '';
+    }
+
+    // Show modal when form is submitted
+    document.getElementById("registrationForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const modal = new bootstrap.Modal(document.getElementById('successModal'));
+      modal.show();
+    });
+  </script>
+</body>
+</html>
+
